@@ -28,12 +28,12 @@ Gosto de tirar trabalho repetido do dia a dia das pessoas: o pedido que vira arq
 
 <p align="center">
 <a href="https://github.com/daniella-schmidt/brainiac_chat"><img src="assets/brainiac.svg" width="420" alt="BrainIAc Chat: secretária virtual com IA que marca, remarca e cancela horários na agenda real. Venceu a competição de IA da UNOESC Videira. Feito em grupo de 5. Python, Flask e Gemini. Ver código."></a>
-<img src="assets/ibr.svg" width="420" alt="IBR Recortados, em construção: pedidos de recortados de pedra entre empresas. Cada pedido conferido vira o arquivo que o ERP da fábrica importa. Next.js, TypeScript e PostgreSQL.">
+<picture><img src="assets/ibr.svg" width="420" alt="IBR Recortados, em construção: pedidos de recortados de pedra entre empresas. Cada pedido conferido vira o arquivo que o ERP da fábrica importa. Next.js, TypeScript e PostgreSQL."></picture>
 </p>
 
 <p align="center">
 <a href="https://docemania.vercel.app"><img src="assets/docemania.svg" width="420" alt="Doce Mania: cardápio online de uma confeitaria. O pedido chega pronto no WhatsApp, e a dona troca preços e fotos sozinha por um painel. HTML, CSS e JavaScript. Abrir site."></a>
-<img src="assets/taverna.svg" width="420" alt="Taverna Redonda, projeto acadêmico: mesas de RPG online, com personagens, combate e rolagem de dados. Feito em trio, refeito de PHP para TypeScript. NestJS, Next.js e Prisma.">
+<picture><img src="assets/taverna.svg" width="420" alt="Taverna Redonda, projeto acadêmico: mesas de RPG online, com personagens, combate e rolagem de dados. Feito em trio, refeito de PHP para TypeScript. NestJS, Next.js e Prisma."></picture>
 </p>
 
 ## Tecnologias
