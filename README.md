@@ -28,8 +28,6 @@ Gosto de tirar trabalho repetido do dia a dia das pessoas: o pedido que vira arq
 
 <p align="center"><a href="https://docemania.vercel.app"><picture><source media="(max-width: 1278px)" srcset="assets/docemania-celular.svg"><img src="assets/docemania.svg" width="414" alt="Doce Mania: cardápio online de uma confeitaria. O pedido chega pronto no WhatsApp, e a dona troca preços e fotos sozinha por um painel. HTML, CSS e JavaScript. Abrir site."></picture></a><a href="https://taverna-redonda.vercel.app"><picture><source media="(max-width: 1278px)" srcset="assets/taverna-celular.svg"><img src="assets/taverna.svg" width="414" alt="Taverna Redonda: mesas de RPG online, para criar personagens, entrar em uma mesa pelo código, rolar os dados e lutar. Projeto de Programação IV, feito em trio. NestJS, Next.js e Prisma. Abrir site."></picture></a></p>
 
-<p align="center"><sub>O servidor da Taverna Redonda dorme quando ninguém usa: o primeiro acesso pode levar cerca de 1 minuto.</sub></p>
-
 ## Tecnologias que uso nos projetos
 
 <p align="center">
