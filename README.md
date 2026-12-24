@@ -28,6 +28,13 @@ Gosto de tirar trabalho repetido do dia a dia das pessoas: o pedido que vira arq
 
 <p align="center"><a href="https://docemania.vercel.app"><picture><source media="(max-width: 1278px)" srcset="assets/docemania-celular.svg"><img src="assets/docemania.svg" width="414" alt="Doce Mania: cardápio online de uma confeitaria. O pedido chega pronto no WhatsApp, e a dona troca preços e fotos sozinha por um painel. HTML, CSS e JavaScript. Abrir site."></picture></a><a href="https://taverna-redonda.vercel.app"><picture><source media="(max-width: 1278px)" srcset="assets/taverna-celular.svg"><img src="assets/taverna.svg" width="414" alt="Taverna Redonda: mesas de RPG online, para criar personagens, entrar em uma mesa pelo código, rolar os dados e lutar. Projeto de Programação IV, feito em trio. NestJS, Next.js e Prisma. Abrir site."></picture></a></p>
 
+<p align="center">
+<a href="https://github.com/iThiago8/MystoganERP"><picture>
+<source media="(max-width: 600px)" srcset="assets/mystogan-celular.svg">
+<img src="assets/mystogan.svg" width="828" alt="Mystogan ERP: ERP web que junta pedidos, estoque, logística, financeiro e RH. Cada pedido confere o estoque e atualiza o saldo sozinho. Projeto final de Programação III, feito em grupo de 4. Python, FastAPI e React. Ver código.">
+</picture></a>
+</p>
+
 ## Tecnologias que uso nos projetos
 
 <p align="center">

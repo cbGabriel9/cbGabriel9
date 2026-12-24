@@ -156,6 +156,24 @@ function mesa() {
   return { css, fundo: cor.painel, corpo: `<circle cx="208" cy="100" r="60" fill="${cor.marinho}"/><circle cx="208" cy="100" r="51" fill="none" stroke="#fff" stroke-opacity=".45" stroke-dasharray="12 5 2 5"/><g class="m">${cadeiras}</g><g class="dd">${dado}${num('n1', '20')}${num('n2', '7')}</g>` };
 }
 
+function erp() {
+  // Três caixas saem do estoque, uma por vez, e cada uma faz subir a barra de hoje nos pedidos.
+  const saem = { 2: 8, 5: 24, 4: 40 }, T = 10; // caixa: % do ciclo em que ela sai
+  const X = (i) => 45 + (i % 3) * 48, Y = (i) => 70 + Math.floor(i / 3) * 46, hoje = 233 + 6 * 21;
+  let css = `.bh{transform-origin:0 156px;animation:bh ${T}s ${SUAVE} infinite}@keyframes bh{0%,16%{transform:scaleY(.15)}20%,32%{transform:scaleY(.42)}36%,48%{transform:scaleY(.7)}52%,90%{transform:none}98%,100%{transform:scaleY(.15)}}`;
+  let paradas = '', andam = '', barras = '';
+  for (let i = 0; i < 6; i++) {
+    const caixa = `<rect x="${X(i)}" y="${Y(i)}" width="40" height="40" fill="${cor.gelo}"/><path d="M${X(i) + 20} ${Y(i)}v15M${X(i) + 8} ${Y(i) + 31}h11" stroke="${cor.azul}" stroke-width="4"/>`;
+    const a = saem[i];
+    if (a === undefined) { paradas += caixa; continue; }
+    css += `.cx${i}{transform-origin:${X(i) + 20}px ${Y(i) + 20}px;animation:cx${i} ${T}s ${SUAVE} infinite}@keyframes cx${i}{0%,${a}%{opacity:1;transform:none}${a + 8}%{opacity:1;transform:translate(${hoje + 7 - X(i) - 20}px,${100 - Y(i) - 20}px) scale(.35)}${a + 10}%,88%{opacity:0;transform:translate(${hoje + 7 - X(i) - 20}px,${130 - Y(i) - 20}px) scale(.35)}88.1%{opacity:0;transform:scale(0)}96%,100%{opacity:1;transform:none}}`;
+    andam += `<g class="cx${i}">${caixa}</g>`;
+  }
+  [38, 52, 30, 60, 46, 68].forEach((h, i) => { barras += `<rect x="${233 + i * 21}" y="${156 - h}" width="14" height="${h}" fill="${cor.azul}"/>`; });
+  const quadro = (x, s) => `<rect x="${x}" y="30" width="170" height="140" fill="${cor.preto}"/>${texto(s, x + 17, 55, 16, { peso: 600 })}`;
+  return { css, fundo: cor.verde, corpo: `${quadro(28, 'Estoque')}${quadro(218, 'Pedidos')}${barras}<rect class="bh" x="${hoje}" y="72" width="14" height="84" fill="${cor.verde}"/>${paradas}${andam}` };
+}
+
 /* ---------- Cartões ---------- */
 
 const projetos = [
@@ -170,6 +188,9 @@ const projetos = [
     desc: 'Cardápio online de uma confeitaria. O pedido chega pronto no WhatsApp, e a dona troca preços e fotos sozinha por um painel.' },
   { arq: 'taverna', arte: mesa, titulo: 'Taverna Redonda', stack: 'NestJS, Next.js, Prisma', acao: 'Abrir site', link: true,
     desc: 'Mesas de RPG online: crie personagens, entre em uma mesa pelo código, role os dados e lute. Projeto de Programação IV, feito em trio.' },
+  { arq: 'mystogan', arte: erp, largo: true, titulo: 'Mystogan ERP', stack: 'Python, FastAPI, React', acao: 'Ver código', link: true,
+    desc: 'ERP web que junta pedidos, estoque, logística, financeiro e RH. Cada pedido confere o estoque e atualiza o saldo sozinho.',
+    mais: 'Projeto final de Programação III, feito em grupo de 4.' },
 ];
 
 const acao = (p, x, y) => {
@@ -187,7 +208,7 @@ for (const [i, p] of projetos.entries()) {
   const cartao = `<rect width="416" height="200" fill="${a.fundo}"/>${malha(0, 0, 416, 200, 26, a.fundo === cor.painel ? 0.06 : 0.13)}${a.corpo}
 ${texto(p.titulo, 24, 245, 33, { peso: 700 })}${paragrafo(desc, 24, 277, 370, 18, 25.5, { fill: cor.nevoa })}
 <path d="M0 ${H - 52}H416" stroke="${cor.linha}"/>${texto(p.stack, 24, H - 20, 15.5, { peso: 600 })}${acao(p, 396, H - 20)}`;
-  const primeiro = i % 2 === 1; // da dupla: fica à esquerda no computador e em cima no celular
+  const primeiro = !p.largo && i % 2 === 1; // da dupla: fica à esquerda no computador e em cima no celular
   salvar(`${p.arq}-celular`, 416, H, alt, a.css + cssSeta, cartao, { baixo: primeiro ? 20 : 0 });
   if (!p.largo) salvar(p.arq, 416, H, alt, a.css + cssSeta, cartao, primeiro ? { dir: FOLGA } : { esq: FOLGA });
   if (p.largo) {
