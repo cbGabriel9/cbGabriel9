@@ -1,7 +1,7 @@
 <p align="center">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/topo-celular.svg">
-<img src="assets/topo.svg" width="846" alt="Gabriel Ceron Bianchi, desenvolvedor full stack.">
+<img src="assets/topo.svg" width="828" alt="Gabriel Ceron Bianchi, desenvolvedor full stack.">
 </picture>
 </p>
 
@@ -22,26 +22,22 @@ Gosto de tirar trabalho repetido do dia a dia das pessoas: o pedido que vira arq
 <p align="center">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/cortapedra-celular.svg">
-<img src="assets/cortapedra.svg" width="846" alt="CortaPedra, em beta. Marketplace que liga marmorarias com capacidade de produção a marmoristas que precisam de peças sob medida. Pedido montado peça a peça, orçamento na hora. É o meu TCC, em dupla, com mais de 1.000 testes automatizados. React, TypeScript, FastAPI e PostgreSQL.">
+<img src="assets/cortapedra.svg" width="828" alt="CortaPedra, em beta. Marketplace que liga marmorarias com capacidade de produção a marmoristas que precisam de peças sob medida. Pedido montado peça a peça, orçamento na hora. É o meu TCC, em dupla, com mais de 1.000 testes automatizados. React, TypeScript, FastAPI e PostgreSQL.">
 </picture>
 </p>
 
-<p align="center">
-<a href="https://github.com/daniella-schmidt/brainiac_chat"><img src="assets/brainiac.svg" width="420" alt="BrainIAc Chat: secretária virtual com IA que marca, remarca e cancela horários na agenda real. Venceu a competição de IA da UNOESC Videira. Feito em grupo de 5. Python, Flask e Gemini. Ver código."></a>
-<picture><img src="assets/ibr.svg" width="420" alt="IBR Recortados, em construção: pedidos de recortados de pedra entre empresas. Cada pedido conferido vira o arquivo que o ERP da fábrica importa. Next.js, TypeScript e PostgreSQL."></picture>
-</p>
+<p align="center"><a href="https://github.com/daniella-schmidt/brainiac_chat"><picture><source media="(max-width: 1278px)" srcset="assets/brainiac-celular.svg"><img src="assets/brainiac.svg" width="414" alt="BrainIAc Chat: secretária virtual com IA que marca, remarca e cancela horários na agenda real. Venceu a competição de IA da UNOESC Videira. Feito em grupo de 5. Python, Flask e Gemini. Ver código."></picture></a><picture><source media="(max-width: 1278px)" srcset="assets/ibr-celular.svg"><img src="assets/ibr.svg" width="414" alt="IBR Recortados, em construção: pedidos de recortados de pedra entre empresas. Cada pedido conferido vira o arquivo que o ERP da fábrica importa. Next.js, TypeScript e PostgreSQL."></picture></p>
 
-<p align="center">
-<a href="https://docemania.vercel.app"><img src="assets/docemania.svg" width="420" alt="Doce Mania: cardápio online de uma confeitaria. O pedido chega pronto no WhatsApp, e a dona troca preços e fotos sozinha por um painel. HTML, CSS e JavaScript. Abrir site."></a>
-<picture><img src="assets/taverna.svg" width="420" alt="Taverna Redonda, projeto acadêmico: mesas de RPG online, com personagens, combate e rolagem de dados. Feito em trio, refeito de PHP para TypeScript. NestJS, Next.js e Prisma."></picture>
-</p>
+<p align="center"><a href="https://docemania.vercel.app"><picture><source media="(max-width: 1278px)" srcset="assets/docemania-celular.svg"><img src="assets/docemania.svg" width="414" alt="Doce Mania: cardápio online de uma confeitaria. O pedido chega pronto no WhatsApp, e a dona troca preços e fotos sozinha por um painel. HTML, CSS e JavaScript. Abrir site."></picture></a><a href="https://taverna-redonda.vercel.app"><picture><source media="(max-width: 1278px)" srcset="assets/taverna-celular.svg"><img src="assets/taverna.svg" width="414" alt="Taverna Redonda: mesas de RPG online, para criar personagens, entrar em uma mesa pelo código, rolar os dados e lutar. Projeto de Programação IV, feito em trio. NestJS, Next.js e Prisma. Abrir site."></picture></a></p>
 
-## Tecnologias
+<p align="center"><sub>O servidor da Taverna Redonda dorme quando ninguém usa: o primeiro acesso pode levar cerca de 1 minuto.</sub></p>
+
+## Tecnologias que uso nos projetos
 
 <p align="center">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/tecnologias-celular.svg">
-<img src="assets/tecnologias.svg" width="846" alt="TypeScript, React, Next.js, Python, FastAPI, PostgreSQL, Docker, Git, JavaScript, HTML, CSS e PHP.">
+<img src="assets/tecnologias.svg" width="828" alt="TypeScript, React, Next.js, Python, FastAPI, PostgreSQL, Docker, Git, JavaScript, HTML e CSS.">
 </picture>
 </p>
 
@@ -50,7 +46,7 @@ Gosto de tirar trabalho repetido do dia a dia das pessoas: o pedido que vira arq
 <p align="center">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/trajetoria-celular.svg">
-<img src="assets/trajetoria.svg" width="846" alt="Técnico em Mecânica, SENAI: 2022 a 2023. Curso de Programador de Sistemas, SENAI: 2023. Desenvolvedor na Santa Tereza Mármores e Granitos: 2023 até hoje. Ciência da Computação, UNOESC: 2024 até hoje. Professor de Tecnologia, SENAI: 2024 a 2026. Presidente da Atlética de Computação, UNOESC: 2025 a 2026.">
+<img src="assets/trajetoria.svg" width="828" alt="Técnico em Mecânica, SENAI: 2022 a 2023. Curso de Programador de Sistemas, SENAI: 2023. Desenvolvedor na Santa Tereza Mármores e Granitos: 2023 até hoje. Ciência da Computação, UNOESC: 2024 até hoje. Professor de Tecnologia, SENAI: 2024 a 2026. Presidente da Atlética de Computação, UNOESC: 2025 a 2026.">
 </picture>
 </p>
 
@@ -59,6 +55,6 @@ Gosto de tirar trabalho repetido do dia a dia das pessoas: o pedido que vira arq
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cbGabriel9/cbGabriel9/output/snake-dark.svg">
-<img src="https://raw.githubusercontent.com/cbGabriel9/cbGabriel9/output/snake.svg" width="846" alt="Cobrinha percorrendo o gráfico de contribuições do último ano.">
+<img src="https://raw.githubusercontent.com/cbGabriel9/cbGabriel9/output/snake.svg" width="828" alt="Cobrinha percorrendo o gráfico de contribuições do último ano.">
 </picture>
 </p>

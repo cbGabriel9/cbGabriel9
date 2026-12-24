@@ -60,9 +60,11 @@ export const cota = (x1, x2, y, stroke, w = 1.4) =>
   `<path d="M${x1} ${y - 6}v12M${x2} ${y - 6}v12M${x1} ${y}H${x2}M${x1 + 7} ${y - 3.5}L${x1} ${y}l7 3.5M${x2 - 7} ${y - 3.5}L${x2} ${y}l-7 3.5" fill="none" stroke="${stroke}" stroke-width="${w}"/>`;
 
 mkdirSync(aqui('../assets'), { recursive: true });
-export function salvar(nome, W, H, alt, css, corpo) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${alt}"><style>${css}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><clipPath id="q"><rect width="${W}" height="${H}" rx="6"/></clipPath><g clip-path="url(#q)"><rect width="${W}" height="${H}" fill="${cor.preto}"/>${corpo}</g></svg>`;
+// Último argumento: margem transparente em volta do cartão, para o espaço entre eles não depender do GitHub.
+export function salvar(nome, W, H, alt, css, corpo, { esq = 0, dir = 0, baixo = 0 } = {}) {
+  const w = W + esq + dir, h = H + baixo;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${-esq} 0 ${w} ${h}" role="img" aria-label="${alt}"><style>${css}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><clipPath id="q"><rect width="${W}" height="${H}" rx="6"/></clipPath><g clip-path="url(#q)"><rect width="${W}" height="${H}" fill="${cor.preto}"/>${corpo}</g></svg>`;
   if (/NaN|undefined/.test(svg)) throw new Error(`Valor inválido em ${nome}`);
   writeFileSync(aqui(`../assets/${nome}.svg`), svg);
-  console.log(nome, W, H, `${(svg.length / 1024).toFixed(0)} KB`);
+  console.log(nome, w, h, `${(svg.length / 1024).toFixed(0)} KB`);
 }

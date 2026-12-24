@@ -6,6 +6,15 @@ const SUAVE = 'cubic-bezier(.65,0,.15,1)';
 
 /* ---------- Topo: nome + disco de corte com as tecnologias em órbita ---------- */
 
+// Disco diamantado: segmentos retos na borda, separados por rasgos curtos.
+const cssDisco = '.disco{animation:gira 48s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}';
+function disco(fundo) {
+  let rasgos = '';
+  for (let i = 0; i < 14; i++) rasgos += `<path d="M0-64V-50" stroke="${fundo}" stroke-width="4" transform="rotate(${(i * 360 / 14).toFixed(2)})"/>`;
+  const furos = [45, 135, 225, 315].map((g) => `<path d="M-9-31A32 32 0 0 1 9-31L5-22A23 23 0 0 0-5-22Z" fill="${cor.preto}" transform="rotate(${g})"/>`).join('');
+  return `<g class="disco"><circle r="61" fill="${cor.verde}"/><circle r="49" fill="none" stroke="${cor.preto}" stroke-width="1.6"/>${rasgos}${furos}<circle r="13" fill="${cor.preto}"/><circle r="5" fill="${cor.verde}"/></g>`;
+}
+
 function orbitas(cx, cy, k = 1) {
   const giro = -16;
   const aneis = [
@@ -14,7 +23,7 @@ function orbitas(cx, cy, k = 1) {
     { rx: 207, ry: 146, T: 42, r: 21, itens: ['postgresql', 'docker', 'nextdotjs'] },
   ];
   const estilos = [[cor.gelo, cor.marinho], [cor.preto, cor.gelo], [cor.verde, cor.preto]];
-  let css = `.disco{animation:gira 48s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
+  let css = `${cssDisco}
 @keyframes frente{0%{opacity:0}25%{opacity:1}75%{opacity:0}}@keyframes fundo{0%{opacity:1}25%{opacity:0}75%{opacity:1}}`;
   let fundo = '', frente = '', linhas = '', n = 0;
   aneis.forEach((a, i) => {
@@ -32,13 +41,8 @@ function orbitas(cx, cy, k = 1) {
       n++;
     });
   });
-  // Disco diamantado: segmentos retos na borda, separados por rasgos curtos.
-  let rasgos = '';
-  for (let i = 0; i < 14; i++) rasgos += `<path d="M0-64V-50" stroke="${cor.azul}" stroke-width="4" transform="rotate(${(i * 360 / 14).toFixed(2)})"/>`;
-  const furos = [45, 135, 225, 315].map((g) => `<path d="M-9-31A32 32 0 0 1 9-31L5-22A23 23 0 0 0-5-22Z" fill="${cor.preto}" transform="rotate(${g})"/>`).join('');
-  const disco = `<g class="disco"><circle r="61" fill="${cor.verde}"/><circle r="49" fill="none" stroke="${cor.preto}" stroke-width="1.6"/>${rasgos}${furos}<circle r="13" fill="${cor.preto}"/><circle r="5" fill="${cor.verde}"/></g>`;
   const eixos = `<path d="M-222 0H222M0-178V178" stroke="#fff" stroke-opacity=".5" stroke-dasharray="16 5 3 5"/>`;
-  return { css, corpo: `<g transform="translate(${cx} ${cy}) scale(${k})">${eixos}<g transform="rotate(${giro})">${linhas}${fundo}</g>${disco}<g transform="rotate(${giro})">${frente}</g></g>` };
+  return { css, corpo: `<g transform="translate(${cx} ${cy}) scale(${k})">${eixos}<g transform="rotate(${giro})">${linhas}${fundo}</g>${disco(cor.azul)}<g transform="rotate(${giro})">${frente}</g></g>` };
 }
 
 const altTopo = 'Gabriel Ceron Bianchi, desenvolvedor full stack. Um disco de corte de pedra gira no centro, com TypeScript, React, Python, PostgreSQL, Docker e Next.js em órbita.';
@@ -164,8 +168,8 @@ const projetos = [
     desc: 'Pedidos de recortados de pedra entre empresas. Cada pedido conferido vira o arquivo que o ERP da fábrica importa, sem ninguém digitar de novo.' },
   { arq: 'docemania', arte: doces, titulo: 'Doce Mania', stack: 'HTML, CSS, JavaScript', acao: 'Abrir site', link: true,
     desc: 'Cardápio online de uma confeitaria. O pedido chega pronto no WhatsApp, e a dona troca preços e fotos sozinha por um painel.' },
-  { arq: 'taverna', arte: mesa, titulo: 'Taverna Redonda', stack: 'NestJS, Next.js, Prisma', acao: 'Acadêmico',
-    desc: 'Mesas de RPG online, com personagens, combate e rolagem de dados. Projeto de Programação IV, em trio, refeito de PHP para TypeScript.' },
+  { arq: 'taverna', arte: mesa, titulo: 'Taverna Redonda', stack: 'NestJS, Next.js, Prisma', acao: 'Abrir site', link: true,
+    desc: 'Mesas de RPG online: crie personagens, entre em uma mesa pelo código, role os dados e lute. Projeto de Programação IV, feito em trio.' },
 ];
 
 const acao = (p, x, y) => {
@@ -175,13 +179,17 @@ const acao = (p, x, y) => {
 };
 const cssSeta = `.s{animation:s 1.8s ${SENO} infinite alternate}@keyframes s{to{transform:translateX(4px)}}`;
 
-for (const p of projetos) {
+const FOLGA = 11; // 2 x 11 na horizontal = o mesmo espaço que o GitHub deixa entre as linhas de cartões
+for (const [i, p] of projetos.entries()) {
   const alt = `${p.titulo}. ${p.desc} ${p.mais ?? ''} ${p.stack}. ${p.acao}.`.replace(/\s+/g, ' ');
   const a = p.arte(), desc = [p.desc, p.mais].filter(Boolean).join(' ');
   const H = p.largo ? 486 : 430;
-  salvar(p.largo ? `${p.arq}-celular` : p.arq, 416, H, alt, a.css + cssSeta, `<rect width="416" height="200" fill="${a.fundo}"/>${malha(0, 0, 416, 200, 26, a.fundo === cor.painel ? 0.06 : 0.13)}${a.corpo}
+  const cartao = `<rect width="416" height="200" fill="${a.fundo}"/>${malha(0, 0, 416, 200, 26, a.fundo === cor.painel ? 0.06 : 0.13)}${a.corpo}
 ${texto(p.titulo, 24, 245, 33, { peso: 700 })}${paragrafo(desc, 24, 277, 370, 18, 25.5, { fill: cor.nevoa })}
-<path d="M0 ${H - 52}H416" stroke="${cor.linha}"/>${texto(p.stack, 24, H - 20, 15.5, { peso: 600 })}${acao(p, 396, H - 20)}`);
+<path d="M0 ${H - 52}H416" stroke="${cor.linha}"/>${texto(p.stack, 24, H - 20, 15.5, { peso: 600 })}${acao(p, 396, H - 20)}`;
+  const primeiro = i % 2 === 1; // da dupla: fica à esquerda no computador e em cima no celular
+  salvar(`${p.arq}-celular`, 416, H, alt, a.css + cssSeta, cartao, { baixo: primeiro ? 20 : 0 });
+  if (!p.largo) salvar(p.arq, 416, H, alt, a.css + cssSeta, cartao, primeiro ? { dir: FOLGA } : { esq: FOLGA });
   if (p.largo) {
     const b = p.arte();
     salvar(p.arq, 846, 340, alt, b.css + cssSeta, `<rect width="430" height="340" fill="${b.fundo}"/>${malha(0, 0, 430, 340)}<g transform="translate(-10 64) scale(1.06)">${b.corpo}</g><rect x="430" width="416" height="340" fill="${cor.preto}"/>
@@ -192,10 +200,10 @@ ${texto(p.titulo, 462, 68, 46, { peso: 700 })}${paragrafo(p.desc, 462, 106, 356,
 
 /* ---------- Tecnologias: mosaico que gira ---------- */
 
-const stack = [['typescript', 'TypeScript'], ['react', 'React'], ['nextdotjs', 'Next.js'], ['python', 'Python'], ['fastapi', 'FastAPI'], ['postgresql', 'PostgreSQL'], ['docker', 'Docker'], ['git', 'Git'], ['javascript', 'JavaScript'], ['html5', 'HTML'], ['css', 'CSS'], ['php', 'PHP']];
+const stack = [['typescript', 'TypeScript'], ['react', 'React'], ['nextdotjs', 'Next.js'], ['python', 'Python'], ['fastapi', 'FastAPI'], ['postgresql', 'PostgreSQL'], ['docker', 'Docker'], ['git', 'Git'], ['javascript', 'JavaScript'], ['html5', 'HTML'], ['css', 'CSS']];
 function mosaico(arq, cols, L) {
-  const linhas = stack.length / cols, T = 20;
-  const css = `.t{transform-origin:${L / 2}px ${L / 2}px;animation:t ${T}s ${SUAVE} infinite}@keyframes t{0%,17%{transform:none}25%,42%{transform:rotate(90deg)}50%,67%{transform:rotate(180deg)}75%,92%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}`;
+  const linhas = Math.ceil(stack.length / cols), T = 20;
+  const css = `${cssDisco}.t{transform-origin:${L / 2}px ${L / 2}px;animation:t ${T}s ${SUAVE} infinite}@keyframes t{0%,17%{transform:none}25%,42%{transform:rotate(90deg)}50%,67%{transform:rotate(180deg)}75%,92%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}`;
   let corpo = '';
   stack.forEach(([ic, nome], i) => {
     const c = i % cols, l = Math.floor(i / cols), alt = (c + l) % 2;
@@ -205,6 +213,8 @@ function mosaico(arq, cols, L) {
     ];
     corpo += `<svg x="${c * L}" y="${l * L}" width="${L}" height="${L}" viewBox="0 0 ${L} ${L}"><rect width="${L}" height="${L}" fill="${alt ? cor.painel : cor.preto}"/><g class="t" style="animation-delay:${((c + l) * 0.22 - T).toFixed(2)}s"><g transform="rotate(${(i * 90) % 360} ${L / 2} ${L / 2})">${formas[alt]}</g></g>${icone(ic, L / 2, L * 0.41, L * 0.31, '#fff')}${texto(nome, L / 2, L * 0.79, 18, { peso: 600, fill: '#fff', ancora: 'middle' })}</svg>`;
   });
+  // 11 tecnologias em 12 casas: a última fica com o disco de corte.
+  corpo += `<rect x="${(cols - 1) * L}" y="${(linhas - 1) * L}" width="${L}" height="${L}" fill="${cor.azul}"/><g transform="translate(${(cols - 0.5) * L} ${(linhas - 0.5) * L}) scale(.8)">${disco(cor.azul)}</g>`;
   salvar(arq, cols * L, linhas * L, `Tecnologias: ${stack.map((s) => s[1]).join(', ')}.`, css, corpo);
 }
 mosaico('tecnologias', 6, 141);
