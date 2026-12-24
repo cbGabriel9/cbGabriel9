@@ -1,45 +1,64 @@
-<div align="center">
-  <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExODdlMWp1ZnU0eDJoYjF3dGdqdnBidHl6cDJnNmJ1a2kzYmE4ZHFpZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/H03PuVdwREB21ANkLX/giphy.gif" width="300"/>
-</div>
-
-<h1 align="center">Hello, world! I'm Gabriel Ceron Bianchi, and you are very welcome!</h1>
-
 <p align="center">
-  <em>As a Computer Science student, I am actively looking for opportunities to grow and learn in the dynamic field of software development.</em>
+<picture>
+<source media="(max-width: 600px)" srcset="assets/topo-celular.svg">
+<img src="assets/topo.svg" width="846" alt="Gabriel Ceron Bianchi, desenvolvedor full stack.">
+</picture>
 </p>
 
-<div align="center">
-  <a href="https://www.instagram.com/gabriel_cb9/" target="_blank"><img src="https://img.shields.io/badge/-Instagram-%23E4405F?style=for-the-badge&logo=instagram&logoColor=white" target="_blank"></a>
-  <a href = "mailto:g.ceronbianchi@gmail.com"><img src="https://img.shields.io/badge/-Gmail-%23333?style=for-the-badge&logo=gmail&logoColor=white" target="_blank"></a>
-  <a href="https://www.linkedin.com/in/gabriel-ceron-bianchi-58435425b/" target="_blank"><img src="https://img.shields.io/badge/-LinkedIn-%230077B5?style=for-the-badge&logo=linkedin&logoColor=white" target="_blank"></a> 
-</div>
-
-## 📊 Most Used Languages
-
-<br>
-
 <p align="center">
-  <img
-    height="200"
-    src="https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=cbGabriel9&layout=compact&theme=tokyonight&langs_count=8"
-  />
+<a href="https://www.linkedin.com/in/gabriel-ceron-bianchi-58435425b/"><img src="assets/botao-linkedin.svg" height="52" alt="LinkedIn"></a>
+<a href="mailto:g.ceronbianchi@gmail.com"><img src="assets/botao-email.svg" height="52" alt="E-mail"></a>
+<a href="https://www.instagram.com/gabriel_cb9/"><img src="assets/botao-instagram.svg" height="52" alt="Instagram"></a>
 </p>
 
-## ⚙️ Languages and Technologies
+## Oi, eu sou o Gabriel
 
-          
-<div style="display: inline_block"<br>
-  <p align="center">
-    <img align="center" alt="HTML" height="60" width="80" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg">
-    <img align="center" alt="CSS" height="60" width="80" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg">
-    <img align="center" alt="Python" height="60" width="80" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg">
-    <img align="center" alt="Csharp" height="60" width="80" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg">
-    <img align="center" alt="PHP" height="60" width="80" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg">
-  </p>
-</div>
+Desenvolvo os sistemas da Santa Tereza Mármores e Granitos e estudo Ciência da Computação na UNOESC, em Videira (SC).
 
-<br>
+Gosto de tirar trabalho repetido do dia a dia das pessoas: o pedido que vira arquivo do ERP sem ninguém digitar de novo, o orçamento que sai na hora, a agenda que uma IA preenche. Antes de programar, fiz técnico em Mecânica. Também dei aula de tecnologia no SENAI, para turmas de 14 a 19 anos.
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/cbGabriel9/cbGabriel9/output/snake.svg" alt="Snake animation" />
-</div>
+## Projetos
+
+<p align="center">
+<picture>
+<source media="(max-width: 600px)" srcset="assets/cortapedra-celular.svg">
+<img src="assets/cortapedra.svg" width="846" alt="CortaPedra, em beta. Marketplace que liga marmorarias com capacidade de produção a marmoristas que precisam de peças sob medida. Pedido montado peça a peça, orçamento na hora. É o meu TCC, em dupla, com mais de 1.000 testes automatizados. React, TypeScript, FastAPI e PostgreSQL.">
+</picture>
+</p>
+
+<p align="center">
+<a href="https://github.com/daniella-schmidt/brainiac_chat"><img src="assets/brainiac.svg" width="420" alt="BrainIAc Chat: secretária virtual com IA que marca, remarca e cancela horários na agenda real. Venceu a competição de IA da UNOESC Videira. Feito em grupo de 5. Python, Flask e Gemini. Ver código."></a>
+<img src="assets/ibr.svg" width="420" alt="IBR Recortados, em construção: pedidos de recortados de pedra entre empresas. Cada pedido conferido vira o arquivo que o ERP da fábrica importa. Next.js, TypeScript e PostgreSQL.">
+</p>
+
+<p align="center">
+<a href="https://docemania.vercel.app"><img src="assets/docemania.svg" width="420" alt="Doce Mania: cardápio online de uma confeitaria. O pedido chega pronto no WhatsApp, e a dona troca preços e fotos sozinha por um painel. HTML, CSS e JavaScript. Abrir site."></a>
+<img src="assets/taverna.svg" width="420" alt="Taverna Redonda, projeto acadêmico: mesas de RPG online, com personagens, combate e rolagem de dados. Feito em trio, refeito de PHP para TypeScript. NestJS, Next.js e Prisma.">
+</p>
+
+## Tecnologias
+
+<p align="center">
+<picture>
+<source media="(max-width: 600px)" srcset="assets/tecnologias-celular.svg">
+<img src="assets/tecnologias.svg" width="846" alt="TypeScript, React, Next.js, Python, FastAPI, PostgreSQL, Docker, Git, JavaScript, HTML, CSS e PHP.">
+</picture>
+</p>
+
+## Trajetória
+
+<p align="center">
+<picture>
+<source media="(max-width: 600px)" srcset="assets/trajetoria-celular.svg">
+<img src="assets/trajetoria.svg" width="846" alt="Técnico em Mecânica, SENAI: 2022 a 2023. Curso de Programador de Sistemas, SENAI: 2023. Desenvolvedor na Santa Tereza Mármores e Granitos: 2023 até hoje. Ciência da Computação, UNOESC: 2024 até hoje. Professor de Tecnologia, SENAI: 2024 a 2026. Presidente da Atlética de Computação, UNOESC: 2025 a 2026.">
+</picture>
+</p>
+
+## Contribuições
+
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cbGabriel9/cbGabriel9/output/snake-dark.svg">
+<img src="https://raw.githubusercontent.com/cbGabriel9/cbGabriel9/output/snake.svg" width="846" alt="Cobrinha percorrendo o gráfico de contribuições do último ano.">
+</picture>
+</p>
