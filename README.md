@@ -7,9 +7,11 @@
 
 <p align="center">
 <a href="https://www.linkedin.com/in/gabriel-ceron-bianchi-58435425b/"><img src="assets/botao-linkedin.svg" height="52" alt="LinkedIn"></a>
-<a href="mailto:g.ceronbianchi@gmail.com"><img src="assets/botao-email.svg" height="52" alt="E-mail"></a>
-<a href="https://www.instagram.com/gabriel_cb9/"><img src="assets/botao-instagram.svg" height="52" alt="Instagram"></a>
 </p>
+
+```
+g.ceronbianchi@gmail.com
+```
 
 ## Oi, eu sou o Gabriel
 

@@ -60,7 +60,7 @@ ${nomeTopo(26, 446, 88, 71)}${texto('Desenvolvedor full stack', 26, 630, 24, { p
 
 /* ---------- Botões de contato ---------- */
 
-for (const [arq, rotulo, fundo, tinta] of [['linkedin', 'LinkedIn', cor.verde, cor.preto], ['email', 'E-mail', cor.azul, cor.gelo], ['instagram', 'Instagram', cor.marinho, cor.gelo]])
+for (const [arq, rotulo, fundo, tinta] of [['linkedin', 'LinkedIn', cor.verde, cor.preto]])
   salvar(`botao-${arq}`, 196, 52, rotulo, `.s{animation:s 1.8s ${SENO} infinite alternate}@keyframes s{to{transform:translateX(5px)}}`,
     `<rect width="196" height="52" fill="${fundo}"/>${texto(rotulo, 22, 33.5, 21, { peso: 600, fill: tinta })}<g class="s">${seta(152, 26, tinta, 6)}</g>`);
 
