@@ -35,7 +35,7 @@ Gosto de tirar trabalho repetido do dia a dia das pessoas: o pedido que vira arq
 <p align="center">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/tecnologias-celular.svg">
-<img src="assets/tecnologias.svg" width="828" alt="TypeScript, React, Next.js, Python, FastAPI, PostgreSQL, Docker, Git, JavaScript, HTML e CSS.">
+<img src="assets/tecnologias.svg" width="828" alt="TypeScript, React, Next.js, Python, FastAPI, PostgreSQL, Docker, Git, HTML e CSS.">
 </picture>
 </p>
 

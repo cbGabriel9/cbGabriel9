@@ -200,10 +200,10 @@ ${texto(p.titulo, 462, 68, 46, { peso: 700 })}${paragrafo(p.desc, 462, 106, 356,
 
 /* ---------- Tecnologias: mosaico que gira ---------- */
 
-const stack = [['typescript', 'TypeScript'], ['react', 'React'], ['nextdotjs', 'Next.js'], ['python', 'Python'], ['fastapi', 'FastAPI'], ['postgresql', 'PostgreSQL'], ['docker', 'Docker'], ['git', 'Git'], ['javascript', 'JavaScript'], ['html5', 'HTML'], ['css', 'CSS']];
+const stack = [['typescript', 'TypeScript'], ['react', 'React'], ['nextdotjs', 'Next.js'], ['python', 'Python'], ['fastapi', 'FastAPI'], ['postgresql', 'PostgreSQL'], ['docker', 'Docker'], ['git', 'Git'], ['html5', 'HTML'], ['css', 'CSS']];
 function mosaico(arq, cols, L) {
-  const linhas = Math.ceil(stack.length / cols), T = 20;
-  const css = `${cssDisco}.t{transform-origin:${L / 2}px ${L / 2}px;animation:t ${T}s ${SUAVE} infinite}@keyframes t{0%,17%{transform:none}25%,42%{transform:rotate(90deg)}50%,67%{transform:rotate(180deg)}75%,92%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}`;
+  const linhas = stack.length / cols, T = 20; // cols precisa dividir o total, senão sobra buraco
+  const css = `.t{transform-origin:${L / 2}px ${L / 2}px;animation:t ${T}s ${SUAVE} infinite}@keyframes t{0%,17%{transform:none}25%,42%{transform:rotate(90deg)}50%,67%{transform:rotate(180deg)}75%,92%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}`;
   let corpo = '';
   stack.forEach(([ic, nome], i) => {
     const c = i % cols, l = Math.floor(i / cols), alt = (c + l) % 2;
@@ -213,12 +213,10 @@ function mosaico(arq, cols, L) {
     ];
     corpo += `<svg x="${c * L}" y="${l * L}" width="${L}" height="${L}" viewBox="0 0 ${L} ${L}"><rect width="${L}" height="${L}" fill="${alt ? cor.painel : cor.preto}"/><g class="t" style="animation-delay:${((c + l) * 0.22 - T).toFixed(2)}s"><g transform="rotate(${(i * 90) % 360} ${L / 2} ${L / 2})">${formas[alt]}</g></g>${icone(ic, L / 2, L * 0.41, L * 0.31, '#fff')}${texto(nome, L / 2, L * 0.79, 18, { peso: 600, fill: '#fff', ancora: 'middle' })}</svg>`;
   });
-  // 11 tecnologias em 12 casas: a última fica com o disco de corte.
-  corpo += `<rect x="${(cols - 1) * L}" y="${(linhas - 1) * L}" width="${L}" height="${L}" fill="${cor.azul}"/><g transform="translate(${(cols - 0.5) * L} ${(linhas - 0.5) * L}) scale(.8)">${disco(cor.azul)}</g>`;
   salvar(arq, cols * L, linhas * L, `Tecnologias: ${stack.map((s) => s[1]).join(', ')}.`, css, corpo);
 }
-mosaico('tecnologias', 6, 141);
-mosaico('tecnologias-celular', 3, 138);
+mosaico('tecnologias', 5, 169);
+mosaico('tecnologias-celular', 2, 207);
 
 /* ---------- Trajetória em linhas de cota ---------- */
 
