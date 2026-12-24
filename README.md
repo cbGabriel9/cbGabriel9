@@ -9,10 +9,6 @@
 <a href="https://www.linkedin.com/in/gabriel-ceron-bianchi-58435425b/"><img src="assets/botao-linkedin.svg" height="52" alt="LinkedIn"></a>
 </p>
 
-```
-g.ceronbianchi@gmail.com
-```
-
 ## Oi, eu sou o Gabriel
 
 Desenvolvo os sistemas da Santa Tereza Mármores e Granitos e estudo Ciência da Computação na UNOESC, em Videira (SC).
